@@ -88,8 +88,8 @@ fieldset { border: 0; min-width: 0; }
   grid-template-rows: auto minmax(280px, 1fr) auto auto auto;
   min-height: 0;
 }
-.menu__head { display: flex; justify-content: space-between; align-items: center; padding: 22px 0 0; }
-.eyebrow, .count { font-family: var(--font-ui); font-size: 12px; letter-spacing: .14em; color: var(--ink); }
+.menu__head { display: flex; justify-content: flex-end; align-items: center; padding: 22px 0 0; }
+.count { font-family: var(--font-ui); font-size: 12px; letter-spacing: .14em; color: var(--ink); }
 .count { font-variant-numeric: tabular-nums; letter-spacing: .08em; }
 .count__sep { margin: 0 .7em; color: var(--ink-mute); }
 
@@ -252,7 +252,7 @@ dialog::backdrop { background: var(--veil); backdrop-filter: blur(3px); }
 .step__title--center { text-align: center; }
 
 /* 01 カスタマイズ */
-.step--custom { display: grid; grid-template-columns: 1fr 1fr; }
+.step--custom { display: grid; grid-template-columns: 7fr 5fr; }
 .custom__visual {
   position: relative;
   display: grid; grid-template-rows: 1fr auto;
@@ -319,7 +319,7 @@ dialog::backdrop { background: var(--veil); backdrop-filter: blur(3px); }
 .step--order { padding: 26px 40px 34px; display: flex; flex-direction: column; gap: 18px; }
 .back { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; min-height: 32px; font-size: 13px; color: var(--ink-soft); }
 .back:hover { color: var(--ink); }
-.order { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+.order { display: grid; grid-template-columns: 5fr 7fr; gap: 28px; align-items: start; }
 .order__card { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 22px; padding: 18px 22px; border-radius: var(--r-card); background: var(--surface-tint); }
 .order__img { height: 150px; width: auto; aspect-ratio: 640 / 1680; object-fit: contain; justify-self: center; }
 .order__name { font-family: var(--font-display); font-weight: 500; font-size: 26px; line-height: 1.1; }
@@ -367,8 +367,7 @@ dialog::backdrop { background: var(--veil); backdrop-filter: blur(3px); }
 .paper__total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 9px; padding-top: 7px; border-top: 1px dashed var(--line-strong); font-family: var(--font-display); font-weight: 500; font-size: 17px; font-variant-numeric: tabular-nums; }
 .barcode { display: flex; justify-content: center; gap: 0; height: 26px; margin: 10px auto 2px; }
 .barcode i { display: block; height: 100%; background: var(--paper-ink); }
-.paper__no, .paper__foot { text-align: center; font-family: var(--font-ui); font-size: 10px; letter-spacing: .12em; color: var(--ink-soft); }
-.paper__foot { margin-top: 2px; font-family: var(--font-ja); letter-spacing: .2em; }
+.paper__no { text-align: center; font-family: var(--font-ui); font-size: 10px; letter-spacing: .12em; color: var(--ink-soft); }
 
 .printer { position: relative; z-index: 1; width: 100%; aspect-ratio: 1000 / 284; }
 .printer__body { width: 100%; height: 100%; filter: drop-shadow(0 18px 18px rgb(23 39 31 / .28)); }

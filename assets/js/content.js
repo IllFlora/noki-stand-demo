@@ -7,12 +7,10 @@ window.CAFE = {
   shop: {
     name: "NOKI STAND",
     nameJa: "軒スタンド",
-    tagline: "THE DRINK MENU",
     // 架空の店。見本であることをページの中で明示する
     note: "架空の店のデモです。実在の店・団体とは関係ありません。",
     hours: "8:00〜18:00（水曜定休）",
-    place: "架空の町の、角の軒先",
-    receiptFooter: "またのお越しを"
+    place: "架空の店のため、所在地はありません"
   },
   labels: {
     menu: "Menu",
@@ -44,7 +42,7 @@ window.CAFE = {
       ja: "ほうじ茶ラテ",
       temp: "ICED",
       price: 650,
-      desc: "焙じたての茶葉を濃く淹れて、冷たいミルクの上へ。香ばしさが先に立ちます。",
+      desc: "濃く淹れたほうじ茶を、冷たいミルクに注ぎます。",
       image: "assets/img/glass_hojicha.webp",
       tint: "hojicha",
       toppings: ["kinako", "kuromitsu", "sesame"]
@@ -57,7 +55,7 @@ window.CAFE = {
       ja: "柚子のソーダ",
       temp: "ICED",
       price: 600,
-      desc: "皮ごと煮た柚子のシロップを、強めの炭酸で割りました。苦みが少し残ります。",
+      desc: "柚子のシロップを炭酸で割ります。",
       image: "assets/img/glass_yuzu.webp",
       tint: "yuzu",
       toppings: ["peel", "honey", "ginger"]
@@ -70,7 +68,7 @@ window.CAFE = {
       ja: "ハンドドリップ",
       temp: "HOT",
       price: 560,
-      desc: "中煎りの豆を一杯ずつ淹れます。湯気と一緒に、甘い香りが上がります。",
+      desc: "中煎りの豆を、一杯ずつ淹れます。",
       image: "assets/img/glass_drip.webp",
       tint: "drip",
       toppings: ["cacao", "cinnamon", "kinako"]
