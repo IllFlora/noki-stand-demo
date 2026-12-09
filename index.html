@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#edece7">
+<meta name="robots" content="noindex">
+<title>NOKI STAND — Drink Menu（制作の見本）</title>
+<meta name="description" content="一杯を選んで、トッピングを足して、レシートを受け取る。架空のカフェのメニューページの見本です。">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/apfel-fett.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css?v=2">
+<link rel="stylesheet" href="assets/css/theme.css?v=2">
+<link rel="stylesheet" href="assets/css/site.css?v=2">
+<script src="assets/js/content.js?v=2" defer></script>
+<script src="assets/js/app.js?v=2" defer></script>
+</head>
+<body>
+<div class="page" id="page">
+  <header class="bar">
+    <button class="bar__link" type="button" id="openMenu" aria-haspopup="dialog"><span data-t="labels.menu">Menu</span></button>
+    <a class="logo" href="./" aria-label="NOKI STAND トップ" translate="no">
+      <svg class="logo__mark" viewBox="0 0 40 24" aria-hidden="true" focusable="false"><path d="M2 14 L20 3 L38 14" /><path d="M8 14 V21 M32 14 V21" /><path d="M14 21 H26" /></svg>
+      <span class="logo__type" data-t="shop.name">NOKI STAND</span>
+    </a>
+    <button class="pill" type="button" id="openVisit" aria-haspopup="dialog"><span class="pill__dot" aria-hidden="true"></span><span data-t="labels.visit">Visit</span></button>
+  </header>
+
+  <main class="menu" id="main">
+    <div class="menu__head">
+      <p class="eyebrow" data-t="shop.tagline">THE DRINK MENU</p>
+      <p class="count" aria-live="polite"><span id="countNow">01</span><span class="count__sep">/</span><span id="countAll">03</span></p>
+    </div>
+
+    <section class="stage" id="stage" aria-roledescription="carousel" aria-label="ドリンクメニュー">
+      <div class="stage__words" id="words" aria-hidden="true"></div>
+      <div class="stage__glasses" id="glasses"></div>
+      <button class="round round--prev" type="button" id="prev" aria-label="前の一杯"><span class="arrow arrow--l" aria-hidden="true"></span></button>
+      <button class="round round--next" type="button" id="next" aria-label="次の一杯"><span class="arrow arrow--r" aria-hidden="true"></span></button>
+    </section>
+
+    <div class="info">
+      <div class="info__text" id="infoText">
+        <h1 class="info__name"><span id="drinkName">Hojicha Latte</span><span class="tag" id="drinkTemp">ICED</span></h1>
+        <p class="info__desc" id="drinkDesc"></p>
+      </div>
+      <div class="info__buy">
+        <p class="price" id="drinkPrice">¥650</p>
+        <button class="btn btn--primary" type="button" id="openCustomize" aria-haspopup="dialog"><span data-t="labels.customize">カスタマイズ</span><span class="arrow arrow--ne" aria-hidden="true"></span></button>
+      </div>
+    </div>
+
+    <nav class="tabs" aria-label="ドリンクを選ぶ">
+      <ul class="tabs__list" id="tabs"></ul>
+      <p class="swipe"><span class="swipe__icon" aria-hidden="true"></span><span data-t="labels.swipe">Swipe to browse</span></p>
+    </nav>
+    <p class="sample-note" data-t="shop.note">架空の店のデモです。実在の店・団体とは関係ありません。</p>
+  </main>
+</div>
+
+<!-- 注文の窓（3段） -->
+<dialog class="sheet" id="order" aria-labelledby="orderTitle">
+  <div class="sheet__bar">
+    <p class="sheet__step"><span id="stepNow">01</span> / 03</p>
+    <p class="sheet__logo" translate="no" data-t="shop.name">NOKI STAND</p>
+    <button class="icon-btn" type="button" id="closeOrder" aria-label="閉じる"><span class="x" aria-hidden="true"></span></button>
+  </div>
+  <h2 class="visually-hidden" id="orderTitle">ご注文</h2>
+
+  <div class="sheet__body">
+    <!-- 01 カスタマイズ -->
+    <section class="step step--custom" id="step1" data-step="1">
+      <div class="custom__visual" id="visual">
+        <div class="custom__glasswrap" id="visualGlassWrap">
+          <img class="custom__glass" id="visualGlass" src="" alt="" width="640" height="1680">
+          <div class="dust" id="dust" aria-hidden="true"></div>
+          <img class="strainer" id="strainer" src="assets/img/strainer.webp" alt="" width="900" height="576" aria-hidden="true">
+        </div>
+        <div class="custom__caption">
+          <p class="custom__name" id="visualName">Hojicha Latte</p>
+          <p class="custom__sub" id="visualSub">ほうじ茶ラテ・¥650</p>
+        </div>
+      </div>
+      <div class="custom__form">
+        <h3 class="step__title" data-t="labels.stepCustomize">Customize</h3>
+        <fieldset class="toppings">
+          <legend class="toppings__head"><span data-t="labels.toppingHead">トッピング</span><span class="toppings__note" data-t="labels.toppingNote">任意・複数選択可</span></legend>
+          <ul class="toppings__list" id="toppingList"></ul>
+        </fieldset>
+        <div class="qty">
+          <p class="qty__label" id="qtyLabel" data-t="labels.qty">数量</p>
+          <div class="stepper" role="group" aria-labelledby="qtyLabel">
+            <button class="stepper__btn" type="button" id="qtyMinus" aria-label="1杯減らす"><span class="minus" aria-hidden="true"></span></button>
+            <output class="stepper__val" id="qtyVal" aria-live="polite">1</output>
+            <button class="stepper__btn" type="button" id="qtyPlus" aria-label="1杯増やす"><span class="plus" aria-hidden="true"></span></button>
+          </div>
+        </div>
+        <button class="btn btn--primary btn--wide" type="button" id="toConfirm">
+          <span data-t="labels.toConfirm">注文を確認</span>
+          <span class="btn__right"><span class="roll" id="totalA">¥650</span><span class="arrow arrow--r" aria-hidden="true"></span></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 02 確認 -->
+    <section class="step step--order" id="step2" data-step="2" hidden>
+      <button class="back" type="button" id="backToCustom"><span class="arrow arrow--l arrow--s" aria-hidden="true"></span><span data-t="labels.backToCustomize">カスタマイズに戻る</span></button>
+      <h3 class="step__title" data-t="labels.stepOrder">Your order</h3>
+      <div class="order">
+        <div class="order__card">
+          <img class="order__img" id="orderImg" src="" alt="" width="640" height="1680">
+          <div>
+            <p class="order__name" id="orderName">Hojicha Latte</p>
+            <p class="order__cups" id="orderCups">1杯</p>
+          </div>
+        </div>
+        <div class="order__lines">
+          <p class="order__head" data-t="labels.orderHead">ご注文内容</p>
+          <ul class="lines" id="orderLines"></ul>
+          <p class="order__total"><span data-t="labels.total">合計</span><span class="order__sum" id="orderSum">¥650</span></p>
+        </div>
+      </div>
+      <div class="order__foot">
+        <p class="order__note" data-t="labels.demoNote">デモ決済のため、お支払いは発生しません。</p>
+        <button class="btn btn--primary" type="button" id="pay">
+          <span class="pay__label" data-t="labels.pay">デモ決済する</span>
+          <span class="btn__right"><span id="totalB">¥650</span><span class="arrow arrow--r" aria-hidden="true"></span></span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 03 レシート -->
+    <section class="step step--receipt" id="step3" data-step="3" hidden>
+      <h3 class="step__title step__title--center" data-t="labels.stepReceipt">Order receipt</h3>
+      <p class="receipt__lead" data-t="labels.paid">デモ決済が完了しました。</p>
+      <div class="printer-stage">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="paper-clip">
+          <div class="paper" id="paper" role="document" aria-label="レシート">
+            <svg class="paper__mark" viewBox="0 0 40 24" aria-hidden="true" focusable="false"><path d="M2 14 L20 3 L38 14" /><path d="M8 14 V21 M32 14 V21" /><path d="M14 21 H26" /></svg>
+            <p class="paper__shop" translate="no" data-t="shop.name">NOKI STAND</p>
+            <p class="paper__meta" id="paperMeta">2026/12/09 21:00 · DEMO</p>
+            <hr class="paper__rule">
+            <ul class="paper__lines" id="paperLines"></ul>
+            <p class="paper__total"><span>Total</span><span id="paperTotal">¥650</span></p>
+            <div class="barcode" id="barcode" aria-hidden="true"></div>
+            <p class="paper__no" id="paperNo">No. 000000</p>
+            <p class="paper__foot" data-t="shop.receiptFooter">またのお越しを</p>
+          </div>
+        </div>
+        <div class="printer" aria-hidden="true">
+          <img class="printer__body" src="assets/img/printer.webp" alt="" width="1000" height="284">
+          <span class="printer__led-line"></span>
+          <p class="printer__name" translate="no" data-t="shop.name">NOKI STAND</p>
+          <span class="printer__lamp"></span>
+        </div>
+      </div>
+      <button class="text-link" type="button" id="backToMenu"><span data-t="labels.backToMenu">メニューに戻る</span><span class="arrow arrow--r arrow--s" aria-hidden="true"></span></button>
+    </section>
+  </div>
+</dialog>
+
+<!-- メニュー一覧 -->
+<dialog class="drawer drawer--left" id="menuDrawer" aria-labelledby="menuDrawerTitle">
+  <div class="drawer__head">
+    <h2 class="drawer__title" id="menuDrawerTitle" data-t="labels.menu">Menu</h2>
+    <button class="icon-btn" type="button" data-close aria-label="閉じる"><span class="x" aria-hidden="true"></span></button>
+  </div>
+  <ol class="drawer__list" id="menuList"></ol>
+</dialog>
+
+<!-- 店の情報 -->
+<dialog class="drawer drawer--right" id="visitDrawer" aria-labelledby="visitTitle">
+  <div class="drawer__head">
+    <h2 class="drawer__title" id="visitTitle" data-t="labels.visit">Visit</h2>
+    <button class="icon-btn" type="button" data-close aria-label="閉じる"><span class="x" aria-hidden="true"></span></button>
+  </div>
+  <dl class="facts">
+    <div><dt>営業時間</dt><dd data-t="shop.hours"></dd></div>
+    <div><dt>場所</dt><dd data-t="shop.place"></dd></div>
+  </dl>
+  <p class="drawer__note" data-t="shop.note"></p>
+</dialog>
+</body>
+</html>

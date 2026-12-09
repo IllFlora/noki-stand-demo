@@ -1,0 +1,58 @@
+/*
+ * theme.css — 色と書体の役割トークン（差し替えはこのファイルだけ）。
+ * 部品（site.css）は役割名だけを使い、生の色を書かない。
+ * 配色は参照動画（白に近い地＋深い緑）にそろえる。
+ */
+:root {
+  /* 面 */
+  --canvas:        #fbfbf9;   /* ページの地 */
+  --surface:       #ffffff;   /* 窓・カード */
+  --surface-tint:  #f1f3ee;   /* 写真の下の淡い地（窓の左） */
+  --veil:          rgb(235 238 233 / .62); /* 窓の後ろの霞 */
+  /* 文字 */
+  --ink:           #17271f;   /* 見出し・巨大な語・本文 */
+  --ink-soft:      #4d5a52;   /* 説明 */
+  --ink-mute:      #6b756e;   /* 注記（地の上で 4.6:1） */
+  /* 線 */
+  --line:          #dfe3dd;
+  --line-strong:   #c5ccc5;
+  /* 主の色（ボタン・プリンター） */
+  --accent:        #1f3a2c;
+  --accent-hover:  #2a4a39;
+  --accent-ink:    #ffffff;
+  --accent-deep:   #16291f;   /* プリンターの影の側 */
+  --lamp:          #9bd7a8;   /* プリンターのランプ */
+  --focus:         #2f6b4b;
+  /* 紙（レシート） */
+  --paper:         #fdfcf8;
+  --paper-ink:     #1d2420;
+  --glow:          rgb(236 244 214 / .9);
+
+  /* トッピングの色の丸 */
+  --sw-kinako:     #c9a46a;
+  --sw-kuromitsu:  #3b2418;
+  --sw-sesame:     #2b2b2b;
+  --sw-peel:       #e3b83a;
+  --sw-honey:      #d99a2b;
+  --sw-ginger:     #cfae78;
+  --sw-cacao:      #5a3a2a;
+  --sw-cinnamon:   #a5603a;
+
+  /* 書体 */
+  --font-word:     "Mattone", "Apfel Grotezk", sans-serif;   /* 巨大な語・品名・窓の見出し（横に広い grotesk） */
+  --font-display:  "Apfel Grotezk", "Zen Kaku Gothic New", sans-serif;
+  --font-ui:       "Apfel Grotezk", "Zen Kaku Gothic New", sans-serif;
+  --font-ja:       "Zen Kaku Gothic New", "Apfel Grotezk", sans-serif;
+
+  /* 動き */
+  --ease-out:      cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out:   cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-slide:    cubic-bezier(0.65, 0, 0.2, 1);
+
+  /* 角丸・影 */
+  --r-sheet:       28px;
+  --r-card:        18px;
+  --r-pill:        999px;
+  --shadow-sheet:  0 30px 80px -20px rgb(23 39 31 / .28), 0 2px 8px rgb(23 39 31 / .06);
+  --shadow-glass:  0 0 0 transparent;
+}
