@@ -1,4 +1,4 @@
-# DESIGN.md — NOKI STAND drink menu demo
+# DESIGN.md — A CAFE drink menu demo
 
 ## Design Read
 これは架空のカフェのメニュー兼注文の1ページで、スマホや PC で店を調べる人に向けた、静かで写真が主役のページ。参照した動画の動き・構成・配色の水準にそろえ、店名・ロゴ・文章・写真はオリジナルにする。

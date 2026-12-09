@@ -1,4 +1,4 @@
-# NOKI STAND — drink menu demo
+# A CAFE — drink menu demo
 
 **架空の店のデモです。実在の店・団体とは関係ありません。**
 (A demo page for a fictional cafe. Not affiliated with any real shop or organization.)

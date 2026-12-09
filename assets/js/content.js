@@ -5,8 +5,8 @@
  */
 window.CAFE = {
   shop: {
-    name: "NOKI STAND",
-    nameJa: "軒スタンド",
+    name: "A CAFE",
+    nameJa: "エー カフェ",
     // 架空の店。見本であることをページの中で明示する
     note: "架空の店のデモです。実在の店・団体とは関係ありません。",
     hours: "8:00〜18:00（水曜定休）",

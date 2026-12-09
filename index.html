@@ -7,23 +7,27 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#edece7">
 <meta name="robots" content="noindex">
-<title>NOKI STAND — Drink Menu（制作の見本）</title>
+<title>A CAFE — Drink Menu（制作の見本）</title>
 <meta name="description" content="一杯を選んで、トッピングを足して、レシートを受け取る。架空のカフェのメニューページの見本です。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A CAFE — Drink Menu（制作の見本）">
+<meta property="og:description" content="一杯を選んで、トッピングを足して、レシートを受け取る。架空のカフェのメニューページの見本です。">
+<meta property="og:url" content="https://illflora.github.io/noki-stand-demo/">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/apfel-fett.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/fonts.css?v=3">
-<link rel="stylesheet" href="assets/css/theme.css?v=3">
-<link rel="stylesheet" href="assets/css/site.css?v=3">
-<script src="assets/js/content.js?v=3" defer></script>
-<script src="assets/js/app.js?v=3" defer></script>
+<link rel="stylesheet" href="assets/css/fonts.css?v=4">
+<link rel="stylesheet" href="assets/css/theme.css?v=4">
+<link rel="stylesheet" href="assets/css/site.css?v=4">
+<script src="assets/js/content.js?v=4" defer></script>
+<script src="assets/js/app.js?v=4" defer></script>
 </head>
 <body>
 <div class="page" id="page">
   <header class="bar">
     <button class="bar__link" type="button" id="openMenu" aria-haspopup="dialog"><span data-t="labels.menu">Menu</span></button>
-    <a class="logo" href="./" aria-label="NOKI STAND トップ" translate="no">
+    <a class="logo" href="./" aria-label="A CAFE トップ" translate="no">
       <svg class="logo__mark" viewBox="0 0 40 24" aria-hidden="true" focusable="false"><path d="M2 14 L20 3 L38 14" /><path d="M8 14 V21 M32 14 V21" /><path d="M14 21 H26" /></svg>
-      <span class="logo__type" data-t="shop.name">NOKI STAND</span>
+      <span class="logo__type" data-t="shop.name">A CAFE</span>
     </a>
     <button class="pill" type="button" id="openVisit" aria-haspopup="dialog"><span class="pill__dot" aria-hidden="true"></span><span data-t="labels.visit">Visit</span></button>
   </header>
@@ -63,7 +67,7 @@
 <dialog class="sheet" id="order" aria-labelledby="orderTitle">
   <div class="sheet__bar">
     <p class="sheet__step"><span id="stepNow">01</span> / 03</p>
-    <p class="sheet__logo" translate="no" data-t="shop.name">NOKI STAND</p>
+    <p class="sheet__logo" translate="no" data-t="shop.name">A CAFE</p>
     <button class="icon-btn" type="button" id="closeOrder" aria-label="閉じる"><span class="x" aria-hidden="true"></span></button>
   </div>
   <h2 class="visually-hidden" id="orderTitle">ご注文</h2>
@@ -140,7 +144,7 @@
         <div class="paper-clip">
           <div class="paper" id="paper" role="document" aria-label="レシート">
             <svg class="paper__mark" viewBox="0 0 40 24" aria-hidden="true" focusable="false"><path d="M2 14 L20 3 L38 14" /><path d="M8 14 V21 M32 14 V21" /><path d="M14 21 H26" /></svg>
-            <p class="paper__shop" translate="no" data-t="shop.name">NOKI STAND</p>
+            <p class="paper__shop" translate="no" data-t="shop.name">A CAFE</p>
             <p class="paper__meta" id="paperMeta">2026/12/09 21:00 · DEMO</p>
             <hr class="paper__rule">
             <ul class="paper__lines" id="paperLines"></ul>
@@ -152,7 +156,7 @@
         <div class="printer" aria-hidden="true">
           <img class="printer__body" src="assets/img/printer.webp" alt="" width="1000" height="284">
           <span class="printer__led-line"></span>
-          <p class="printer__name" translate="no" data-t="shop.name">NOKI STAND</p>
+          <p class="printer__name" translate="no" data-t="shop.name">A CAFE</p>
           <span class="printer__lamp"></span>
         </div>
       </div>
